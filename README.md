@@ -2,9 +2,9 @@
 
 <div align="center">
 
-![Pomodoro Timer](https://img.shields.io/badge/Pomodoro-Timer-red?style=for-the-badge)
-![Version](https://img.shields.io/badge/version-1.0.0-blue?style=for-the-badge)
-![License](https://img.shields.io/badge/license-MIT-green?style=for-the-badge)
+![Pomodoro Timer]
+![Version]
+![License]
 
 **A beautiful, feature-rich Pomodoro Technique timer to boost your productivity and focus**
 
