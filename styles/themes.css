@@ -1,0 +1,68 @@
+/* Light Theme (Default) */
+body[data-theme="light"] {
+    --primary-color: #d95550;
+    --secondary-color: #4c9195;
+    --background: #f5f5f5;
+    --surface: #ffffff;
+    --text: #333333;
+    --text-secondary: #666666;
+    --border: #e0e0e0;
+}
+
+/* Dark Theme */
+body[data-theme="dark"] {
+    --primary-color: #ff6b6b;
+    --secondary-color: #4ecdc4;
+    --background: #1a1a1a;
+    --surface: #2d2d2d;
+    --text: #e0e0e0;
+    --text-secondary: #b0b0b0;
+    --border: #404040;
+}
+
+/* Blue Theme */
+body[data-theme="blue"] {
+    --primary-color: #3498db;
+    --secondary-color: #2980b9;
+    --background: #ecf0f1;
+    --surface: #ffffff;
+    --text: #2c3e50;
+    --text-secondary: #7f8c8d;
+    --border: #bdc3c7;
+}
+
+/* Green Theme */
+body[data-theme="green"] {
+    --primary-color: #27ae60;
+    --secondary-color: #229954;
+    --background: #eafaf1;
+    --surface: #ffffff;
+    --text: #1e8449;
+    --text-secondary: #52be80;
+    --border: #a9dfbf;
+}
+
+/* Purple Theme */
+body[data-theme="purple"] {
+    --primary-color: #9b59b6;
+    --secondary-color: #8e44ad;
+    --background: #f4ecf7;
+    --surface: #ffffff;
+    --text: #6c3483;
+    --text-secondary: #a569bd;
+    --border: #d7bde2;
+}
+
+/* Font Sizes */
+body[data-font-size="small"] {
+    --font-size-base: 14px;
+}
+
+body[data-font-size="medium"] {
+    --font-size-base: 16px;
+}
+
+body[data-font-size="large"] {
+    --font-size-base: 18px;
+}
+

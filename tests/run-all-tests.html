@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pomodoro Timer - Unit Tests</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1a1a1a;
+            color: #e0e0e0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: #ff6b6b;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+
+        .subtitle {
+            color: #b0b0b0;
+            margin-bottom: 30px;
+        }
+
+        .test-section {
+            background: #2d2d2d;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 2px solid #404040;
+        }
+
+        .test-section h2 {
+            color: #4ecdc4;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .test-output {
+            background: #1a1a1a;
+            border: 1px solid #404040;
+            border-radius: 5px;
+            padding: 15px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            white-space: pre-wrap;
+            max-height: 400px;
+            overflow-y: auto;
+            color: #e0e0e0;
+        }
+
+        .summary {
+            background: #2d2d2d;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            border: 2px solid #404040;
+        }
+
+        .summary h2 {
+            color: #4ecdc4;
+            margin-bottom: 15px;
+        }
+
+        .stats {
+            display: flex;
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .stat {
+            padding: 15px;
+            background: #1a1a1a;
+            border-radius: 8px;
+            flex: 1;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #b0b0b0;
+            font-size: 0.9rem;
+        }
+
+        .pass { color: #27ae60; }
+        .fail { color: #e74c3c; }
+        .total { color: #3498db; }
+
+        button {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-right: 10px;
+            margin-bottom: 20px;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #ff5252;
+        }
+
+        .loading {
+            color: #f39c12;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Pomodoro Timer - Unit Tests</h1>
+        <p class="subtitle">Senior QC Engineer - Comprehensive Test Suite</p>
+
+        <button onclick="runAllTests()">▶ Run All Tests</button>
+        <button onclick="clearResults()">🗑️ Clear Results</button>
+
+        <div id="testResults"></div>
+        <div id="summary"></div>
+    </div>
+
+    <!-- Load test framework -->
+    <script src="test-runner.js"></script>
+    
+    <!-- Load source files (for integration testing) -->
+    <!-- Note: In real scenario, these would be loaded -->
+    <!-- <script src="../js/settings.js"></script> -->
+    <!-- <script src="../js/timer.js"></script> -->
+    <!-- <script src="../js/taskManager.js"></script> -->
+
+    <script>
+        let allTestResults = [];
+
+        function runAllTests() {
+            const resultsDiv = document.getElementById('testResults');
+            const summaryDiv = document.getElementById('summary');
+            
+            resultsDiv.innerHTML = '<div class="loading">Running tests... Please wait...</div>';
+            summaryDiv.innerHTML = '';
+
+            // Clear previous results
+            allTestResults = [];
+
+            // Run each test suite
+            setTimeout(() => {
+                runTestSuite('Settings Manager', 'settings.test.js');
+            }, 100);
+
+            setTimeout(() => {
+                runTestSuite('Pomodoro Timer', 'timer.test.js');
+            }, 500);
+
+            setTimeout(() => {
+                runTestSuite('Task Manager', 'taskManager.test.js');
+            }, 1000);
+
+            setTimeout(() => {
+                displaySummary();
+            }, 1500);
+        }
+
+        function runTestSuite(name, testFile) {
+            const resultsDiv = document.getElementById('testResults');
+            
+            // Create test section
+            const section = document.createElement('div');
+            section.className = 'test-section';
+            section.innerHTML = `
+                <h2>${name}</h2>
+                <div class="test-output" id="output-${name.replace(/\s+/g, '-')}"></div>
+            `;
+            resultsDiv.appendChild(section);
+
+            // Capture console output
+            const originalLog = console.log;
+            const output = [];
+            console.log = (...args) => {
+                output.push(args.join(' '));
+                originalLog.apply(console, args);
+            };
+
+            // Load and run test file
+            const script = document.createElement('script');
+            script.src = testFile;
+            script.onload = () => {
+                setTimeout(() => {
+                    const outputDiv = document.getElementById(`output-${name.replace(/\s+/g, '-')}`);
+                    outputDiv.textContent = output.join('\n');
+                    console.log = originalLog;
+                }, 100);
+            };
+            document.body.appendChild(script);
+        }
+
+        function displaySummary() {
+            const summaryDiv = document.getElementById('summary');
+            summaryDiv.innerHTML = `
+                <div class="summary">
+                    <h2>📊 Test Summary</h2>
+                    <div class="stats">
+                        <div class="stat">
+                            <div class="stat-value pass" id="passed">-</div>
+                            <div class="stat-label">Passed</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value fail" id="failed">-</div>
+                            <div class="stat-label">Failed</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value total" id="total">-</div>
+                            <div class="stat-label">Total</div>
+                        </div>
+                    </div>
+                    <p style="margin-top: 20px; color: #b0b0b0;">
+                        Note: These are unit tests for core logic. For full integration testing, 
+                        please test the application manually in the browser.
+                    </p>
+                </div>
+            `;
+        }
+
+        function clearResults() {
+            document.getElementById('testResults').innerHTML = '';
+            document.getElementById('summary').innerHTML = '';
+        }
+
+        // Auto-run on load (optional)
+        // window.addEventListener('DOMContentLoaded', () => {
+        //     setTimeout(runAllTests, 1000);
+        // });
+    </script>
+</body>
+</html>
+
